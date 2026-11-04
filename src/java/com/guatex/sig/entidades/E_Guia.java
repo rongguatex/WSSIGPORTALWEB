@@ -1,12 +1,6 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package com.guatex.sig.entidades;
 
 import java.util.ArrayList;
-import java.util.LinkedList;
 import java.util.List;
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
@@ -42,6 +36,9 @@ public class E_Guia {
 
     @XmlElement(name = "TELREM")
     private String _TELREM;
+    
+    @XmlElement(name = "CORREOREM")
+    private String _CORREOREM;
 
     @XmlElement(name = "DIRREM")
     private String _DIRREM;
@@ -54,6 +51,9 @@ public class E_Guia {
 
     @XmlElement(name = "TELDES")
     private String _TELDES;
+    
+    @XmlElement(name = "CORREODES")
+    private String _CORREODES;
 
     @XmlElement(name = "DIRDES")
     private String _DIRDES;
@@ -199,6 +199,22 @@ public class E_Guia {
 
     @XmlElement(name = "PREPAGO")
     private String _PREPAGO = "";
+
+    public String getCORREOREM() {
+        return _CORREOREM;
+    }
+
+    public void setCORREOREM(String _CORREOREM) {
+        this._CORREOREM = _CORREOREM;
+    }
+
+    public String getCORREODES() {
+        return _CORREODES;
+    }
+
+    public void setCORREODES(String _CORREODES) {
+        this._CORREODES = _CORREODES;
+    }
 
     public String getGUIAPREPAGO() {
         return _PREPAGO;

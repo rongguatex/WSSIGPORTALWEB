@@ -138,10 +138,12 @@ public class D_Guia {
                     + "    J.CAMPO1, J.CAMPO2, J.CAMPO3, J.CAMPO4,  "
                     + "    J.CODORIGEN, J.CODDESTINO,   "
                     + "    J.OBSERVACIONES, J.OBSERVACIONESENTRE, J.IMPRESO, "
-                    + "    ISNULL(NULLIF(FC.LPREPAGADA, ''), 'N') AS LPREPAGADA "
+                    + "    ISNULL(NULLIF(FC.LPREPAGADA, ''), 'N') AS LPREPAGADA, "
+                    + "    CG.CORREOREMITENTE, CG.CORREODESTINATARIO "
                     + "FROM JGUIAS J  "
-                    + "INNER JOIN FACCLIENTES FC ON J.CODCOB = FC.CODIGO  "
-                    + "WHERE NOGUIA = ? "
+                    + "INNER JOIN FACCLIENTES FC ON J.CODCOB = FC.CODIGO "
+                    + "LEFT JOIN CORREOS_GUIA CG ON CG.NOGUIA = J.NOGUIA "
+                    + "WHERE J.NOGUIA = ? "
                     + "AND FC.PADRE = ? "
                     + "AND ISNULL(J.IMPRESO, 'N') NOT IN ('S', 'R') "
                     + "AND NOT EXISTS ( "
@@ -190,6 +192,11 @@ public class D_Guia {
                         guia.setDIRDES(util.quitaNulo(rs.getString("DIRDES")));
                         guia.setCOMPLEMENTODIRDES(util.quitaNulo(rs.getString("COMPLEMENTODIRDES")));
                         guia.setOBSERVACIONESENTRE(util.quitaNulo(rs.getString("OBSERVACIONESENTRE")));
+                        //correos de la guía
+                        guia.setCORREOREM(util.quitaNulo(rs.getString("CORREOREMITENTE")));
+                        guia.setCORREODES(util.quitaNulo(rs.getString("CORREODESTINATARIO")));
+                        System.out.println(">>>>>>> correo remitente: "+guia.getCORREOREM());
+                        System.out.println(">>>>>>> correo destinatario: "+guia.getCORREODES());
                         //otros datos
                         guia.setPTOORI(util.quitaNulo(rs.getString("PTOORI")));
                         guia.setPTODES(util.quitaNulo(rs.getString("PTODES")));
@@ -235,7 +242,7 @@ public class D_Guia {
                                     + " WHERE ccp.NOGUIA = ? "
                                     + " AND ccp.OPERACION = ? ";
                         }
-                        System.out.println("query a ejecutar: " + sqlDetalle);
+                        //System.out.println("query a ejecutar: " + sqlDetalle);
                         try (PreparedStatement psDet = con.prepareStatement(sqlDetalle)) {
                             psDet.setString(1, datos.getNoguia());
                             if (prepago) {

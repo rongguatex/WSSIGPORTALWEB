@@ -49,6 +49,7 @@ public class WSSIGCLIENTES {
      */
     @WebMethod(operationName = "busquedaCliente")
     public String busquedaCliente(@WebParam(name = "datos") String xml) {
+        System.out.println("xml: \n"+xml);
         EWSSIGCLIENTES datos = (EWSSIGCLIENTES) new ParseadorXML().parseoXML(xml, EWSSIGCLIENTES.class);
         if (datos.getCredenciales() == null) {
             return new ConvertidorXML().RespuestaGeneralSIG("500", "Error en el envío de datos, por favor, intente de nuevo.");

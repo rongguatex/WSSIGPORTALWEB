@@ -31,34 +31,35 @@ public class D_Clientes {
 
         if (params.getUNIFICACLI().equalsIgnoreCase("S")) {
             if (credenciales.getPadre().equalsIgnoreCase(params.getCODPADRE())) {
-                Query = " SELECT "
-                        + "         CODCOB, C_NOMBRE AS NOMBRE, C_CONTACTO AS CONTACTO, C_DIRECC AS DIRECCION, C_MNCP AS UBICACION, "
-                        + "         C_PTO AS PUNTO, C_EMAIL AS CORREO, C_TEL AS TELEFONO, C_NIT AS NIT, CAMPO1, CAMPO2, CAMPO3, CAMPO4, PADRE, RECOGEOFICINA "
+                Query = " SELECT"
+                        + " CODCOB, C_NOMBRE AS NOMBRE, C_CONTACTO AS CONTACTO, C_DIRECC AS DIRECCION, C_MNCP AS UBICACION,"
+                        + " C_PTO AS PUNTO, C_EMAIL AS CORREO, C_TEL AS TELEFONO, C_NIT AS NIT, CAMPO1, CAMPO2, CAMPO3, CAMPO4, PADRE, RECOGEOFICINA "
                         + " FROM FACCLICLIENTES "
-                        + " WHERE   CODIGO = ? "
-                        + " AND         PADRE = ?";
+                        + " WHERE CODIGO = ? "
+                        + " AND PADRE = ?";
             } else {
-                Query = " SELECT "
-                        + "         CODCOB, C_NOMBRE AS NOMBRE, C_CONTACTO AS CONTACTO, C_DIRECC AS DIRECCION, C_MNCP AS UBICACION, "
-                        + "         C_PTO AS PUNTO, C_EMAIL AS CORREO, C_TEL AS TELEFONO, C_NIT AS NIT, CAMPO1, CAMPO2, CAMPO3, CAMPO4, PADRE, RECOGEOFICINA "
+                Query = " SELECT"
+                        + " CODCOB, C_NOMBRE AS NOMBRE, C_CONTACTO AS CONTACTO, C_DIRECC AS DIRECCION, C_MNCP AS UBICACION,"
+                        + " C_PTO AS PUNTO, C_EMAIL AS CORREO, C_TEL AS TELEFONO, C_NIT AS NIT, CAMPO1, CAMPO2, CAMPO3, CAMPO4, PADRE, RECOGEOFICINA "
                         + " FROM FACCLICLIENTES "
-                        + " WHERE   CODIGO = ? "
-                        + " AND         PADRE = ?  "
-                        + " AND         CODCOB = ?";
+                        + " WHERE CODIGO = ? "
+                        + " AND PADRE = ?  "
+                        + " AND CODCOB = ?";
             }
         } else {
-            Query = "SELECT "
-                    + "         CODCOB, C_NOMBRE AS NOMBRE, C_CONTACTO AS CONTACTO, C_DIRECC AS DIRECCION, C_MNCP AS UBICACION, "
-                    + "         C_PTO AS PUNTO, C_EMAIL AS CORREO, C_TEL AS TELEFONO, C_NIT AS NIT, CAMPO1, CAMPO2, CAMPO3, CAMPO4, PADRE, RECOGEOFICINA "
+            Query = "SELECT"
+                    + " CODCOB, C_NOMBRE AS NOMBRE, C_CONTACTO AS CONTACTO, C_DIRECC AS DIRECCION, C_MNCP AS UBICACION,"
+                    + " C_PTO AS PUNTO, C_EMAIL AS CORREO, C_TEL AS TELEFONO, C_NIT AS NIT, CAMPO1, CAMPO2, CAMPO3, CAMPO4, PADRE, RECOGEOFICINA "
                     + " FROM FACCLICLIENTES "
-                    + " WHERE   CODIGO = ? "
-                    + " AND         CODCOB = ? ";
+                    + " WHERE CODIGO = ? "
+                    + " AND CODCOB = ? ";
         }
 
+        System.out.println(">>>> query: " + Query);
         try (Connection con = new Conexion().AbrirConexion();
                 PreparedStatement ps = con.prepareStatement(Query)) {
             ps.setString(1, Utils.quitaNulo(credenciales.getCodigo()));
-
+            System.out.println("1 > credenciales.getCodigo() > "+credenciales.getCodigo());
             if (params.getUNIFICACLI().equalsIgnoreCase("S")) {
                 if (credenciales.getPadre().equalsIgnoreCase(params.getCODPADRE())) {
                     ps.setString(2, params.getCODPADRE());
@@ -67,6 +68,8 @@ public class D_Clientes {
                     ps.setString(3, credenciales.getPadre());
                 }
             } else {
+                System.out.println("NO unificacli ");
+                System.out.println("2 > credenciales.getPadre() > "+credenciales.getPadre());
                 ps.setString(2, credenciales.getPadre());
             }
 
