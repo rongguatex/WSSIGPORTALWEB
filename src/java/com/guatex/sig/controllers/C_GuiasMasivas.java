@@ -445,6 +445,41 @@ public class C_GuiasMasivas {
                         datoFila.AddStateLastPosition("Campo MUNICIPIO DESTINATARIO vacío. ");
                     }
                 }
+                /*} else {
+                    boolean errUbicacion = false;
+
+                    if (datoFila.getNOMBRE().isEmpty()) {
+                        datoFila.AddStateLastPosition("Campo NOMBRE vacío.");
+                    }
+                    if (datoFila.getTELEFONO().isEmpty()) {
+                        datoFila.AddStateLastPosition("Campo TELÉFONO vacío.");
+                    }
+                    if (datoFila.getDIRECCION().isEmpty()) {
+                        datoFila.AddStateLastPosition("Campo DIRECCIÓN vacío.");
+                    }
+                    if (datoFila.getCODIGO_DESTINATARIO().isEmpty()) {
+                        datoFila.AddStateLastPosition("Campo CÓDIGO DESTINATARIO vacío.");
+                        errUbicacion = true;
+                    }
+                    if (datoFila.getMUNICIPIO_DESTINATARIO().isEmpty()) {
+                        datoFila.AddStateLastPosition("Campo MUNICIPIO DESTINATARIO vacío. ");
+                        errUbicacion = true;
+                    }
+
+                    // Restaura la búsqueda de cobertura con las columnas del Excel
+                    if (!errUbicacion) {
+                        E_PuntoCobertura puntoCobertura = new D_PuntoCobertura().BuscarUbicacionEspecifica(
+                                con,
+                                datoFila.getCODIGO_DESTINATARIO().trim(),
+                                datoFila.getMUNICIPIO_DESTINATARIO().trim());
+
+                        if (puntoCobertura == null || quitaNulo(puntoCobertura.getCODIGOPUNTO()).isEmpty()) {
+                            datoFila.AddStateLastPosition("Campos CÓDIGO Y MUNICIPIO DESTINATARIO inválidos.");
+                        } else {
+                            datoFila.setCODIGODESTINO(puntoCobertura.getCODIGOPUNTO());
+                        }
+                    }
+                }*/
             }
         } catch (Exception ex) {
             ex.printStackTrace(System.err);
@@ -532,7 +567,7 @@ public class C_GuiasMasivas {
             for (String elemento : elementos) {
                 datos = parseaElementos(elemento.trim());
                 if (datos != null) {
-                    System.out.println("detalle de piezas:    tipo" + datos.getTIPOENVIO() + " pieza " + datos.getPIEZAS() + " peso " + datos.getPESO());
+                    //System.out.println("detalle de piezas:    tipo" + datos.getTIPOENVIO() + " pieza " + datos.getPIEZAS() + " peso " + datos.getPESO());
                     resultado.add(datos);
                 } else {
                     return null;
@@ -541,7 +576,7 @@ public class C_GuiasMasivas {
         } else {
             datos = parseaElementos(tppString.trim());
             if (datos != null) {
-                System.out.println("detalle de piezas:    tipo" + datos.getTIPOENVIO() + " pieza " + datos.getPIEZAS() + " peso " + datos.getPESO());
+                //System.out.println("detalle de piezas:    tipo" + datos.getTIPOENVIO() + " pieza " + datos.getPIEZAS() + " peso " + datos.getPESO());
                 resultado.add(datos);
             } else {
                 return null;
